@@ -1,5 +1,4 @@
-# XTM CMS Product Publishing
-Technical Operating Manual (SOP v1.1)
+# XTM CMS Product Publishing - Technical Operating Manual (SOP v1.1)
 
 
 This manual defines the end-to-end engineering, content, and CMS publishing workflow for `xtmservopress.com`. Every product submission must pass all **Ironclad Rules** and score **`≥ 96 / 100`** on the CMS Dashboard Gauge prior to publication.

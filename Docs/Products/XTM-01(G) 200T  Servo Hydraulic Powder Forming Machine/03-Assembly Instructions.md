@@ -192,4 +192,57 @@ Apply lightly oiled standard industrial friction factor (`K ≈ 0.16`) unless ex
 | **`M24`** | `8.8` (Anchor) | `6 × M24 × 300 mm` chemical foundation anchors (`C30` slab) | **`220–250`** | Torque only after `≥ 24 h` resin cure; re-check levelness |
 | **`M24`** | `10.9` (Steel) | `Ø320 mm` main compaction cylinder flange to upper crown | **`780`** | Cross-star 3-stage torque; witness-mark every bolt head |
 | **`M30`** | `10.9` | Heavy structural tie-frame joints (if modular split-frame) | **`1,550`** | Calibrated torque multiplier required |
-| **`M85 × 3`** | `45#` Locknut | `4 × Ø95 mm` guide column upper & lower pre-load nuts | **`200–250 kN`** *(or `~2,040 N·m`)* | Hydraulic tensioner preferred; verify `≤
+| **`M85 × 3`** | `45#` Locknut | `4 × Ø95 mm` guide column upper & lower pre-load nuts | **`200–250 kN`** *(or `~2,040 N·m`)* | Hydraulic tensioner preferred; verify `≤ 0.04 mm` parallelism after lock |
+
+---
+
+## 8. Phased Commissioning & Site Acceptance Test (`SAT`) Protocol
+
+Execute Phases A through D strictly in order. **Do not skip directly to full-tonnage pressing.**
+
+### Phase A — Unpowered & Control-Voltage (`24V DC`) Loop Verification
+1. Keep main `22 kW` servo motor circuit breaker `OFF`; energize `24V DC` control circuit only.
+2. Confirm 3-phase incoming line voltage (`380V ±5%`) and verify correct phase sequence (`L1-L2-L3` green phase-relay indicator).
+3. Boot the PLC and `10-inch` HMI; verify zero communication errors between PLC, HMI, and servo drive bus.
+4. **Safety Interlock Functional Audit:**
+   * Depress front `E-STOP` and panel `E-STOP` individually → verify immediate `ALM-001` latch and safety relay drop-out.
+   * Pass the `Ø30 mm` test rod through top, middle, and bottom zones of the front safety light curtain → verify immediate `ALM-002` latch.
+   * Open rear power-pack maintenance door → verify immediate `ALM-002` door interlock latch.
+   * Test Dual-Hand buttons with `> 0.5 s` stagger → verify start command is rejected.
+
+### Phase B — Pump Priming, Air Bleeding & Cold-Oil Circulation
+1. Fill the `63 cc/rev` internal gear pump case directly with clean ISO VG 46 oil through its top case-drain port before first rotation (**prevents dry-start scoring**).
+2. Switch Mode Key to **`MANUAL`**, close the servo drive breaker, and momentarily bump **`SERVO ENABLE`** (`100 RPM` jog check) to confirm pump shaft rotation direction matches the arrow cast on the pump housing.
+3. Run **`LOW-PRESSURE CIRCULATION`** (`3.0 MPa` at `600 RPM`) for **`15 minutes`** while monitoring the sight glass for foaming (foaming indicates suction air leak at `DN65` flange—re-torque immediately).
+4. **Cylinder Air-Bleed Procedure:**
+   * In **`INCH / SETUP`** mode (`≤ 10 mm/s`, `≤ 3.0 MPa`), cycle the main ram down `250 mm` and back to `TDC` **5 times**, then cycle the bottom `Ø160 mm` ejection cylinder across its full `160 mm` stroke **5 times**.
+   * Crack the high-point air-bleed plugs on the `Ø320 mm` main cylinder and twin `Ø100 mm` fast cylinders cautiously (draped with cloth) until clear, bubble-free oil emerges, then re-tighten cleanly.
+   * Top up the `350 L` reservoir to **80% sight-glass level** once cylinders are fully primed and homed at `TDC`.
+
+### Phase C — Stepped Pressure Load Test & `2,000 kN` Calibration
+1. Center a **certified `2,500 kN`-rated machined steel test compression block** (with calibrated reference load cell or verified steel spacer block covering `≥ 300 × 300 mm` area to keep bolster bearing stress safe) precisely on the `650 × 650 mm` lower bolster centerline.
+2. Execute stepped static load-and-hold checks while inspecting every `DN25` flange, cylinder gland seal, and `DN80` pre-fill union with rigid cardboard (never hands):
+   * **Step 1 (`25%` — `500 kN` / `6.22 MPa`):** Hold `3 minutes` → verify zero leaks, compare HMI force vs. analog gauge.
+   * **Step 2 (`50%` — `1,000 kN` / `12.43 MPa`):** Hold `5 minutes` → verify smooth `DN80` pre-fill valve lock-up and zero cylinder creep.
+   * **Step 3 (`75%` — `1,500 kN` / `18.65 MPa`):** Hold `5 minutes` → verify smooth decompression (`0.2–0.5 s`, zero hydraulic hammer).
+   * **Step 4 (`100%` — `2,000 kN` / `24.87 MPa`):** Hold **`15 minutes`** → verify pressure drop `≤ 0.3 MPa` during static lock, HMI readout matches reference gauge within **`±0.5% FS` (`±10 kN`)**, and motor current stays within rated `22 kW` PMSM envelope.
+   * **Step 5 (Safety Relief & Ejection Test):** Verify mechanical main safety relief valve cracks cleanly at **`26.0 MPa`** and tamper-seal the adjustment screw; verify bottom ejection cylinder reaches **`500 kN` (`24.87 MPa` on `Ø160 mm` bore)** smoothly.
+
+### Phase D — Final Dynamic `SAT` Acceptance Sign-Off Matrix
+
+Run `20` consecutive automated dry/test compaction strokes and record final acceptance values before handing the machine over to Production:
+
+| SAT Acceptance Criterion | Locked Target (`XTM-01(G)`) | Measured Site Value | Pass / Fail |
+| :--- | :--- | :---: | :---: |
+| **Fast Approach Speed** | `120–150 mm/s` | `[     ] mm/s` | `[ ] PASS` |
+| **Full-Load Pressing Speed (at `2,000 kN`)** | `4–9 mm/s` | `[     ] mm/s` | `[ ] PASS` |
+| **Fast Return Speed** | `135–150 mm/s` | `[     ] mm/s` | `[ ] PASS` |
+| **Position Repeatability (`20` consecutive strokes)** | **`≤ ±0.015 mm`** | `±[     ] mm` | `[ ] PASS` |
+| **Pressure Repeatability (`20` consecutive strokes)** | **`≤ ±0.5% FS` (`±10 kN`)** | `±[     ] kN` | `[ ] PASS` |
+| **Steady Operating Cycle Rate** | `4–8 strokes/min` | `[     ] SPM` | `[ ] PASS` |
+| **Acoustic Noise Level (at `1 m` operator position)** | **`≤ 72 dB(A)`** | `[     ] dB(A)` | `[ ] PASS` |
+| **Steady Hydraulic Oil Temp (`2-hour` endurance run)** | **`30–45 °C`** (hard max `55 °C`) | `[     ] °C` | `[ ] PASS` |
+| **Zero-Leakage & Safety Interlock Sign-Off** | Zero weeping at `24.87 MPa`; all `E-STOP` & light curtain tests verified | Verified | `[ ] PASS` |
+
+* **Commissioning Engineer Signature:** `[                         ]` | **Date:** `YYYY-MM-DD`
+* **Plant Maintenance / EHS Sign-Off:** `[                         ]` | **Date:** `YYYY-MM-DD`

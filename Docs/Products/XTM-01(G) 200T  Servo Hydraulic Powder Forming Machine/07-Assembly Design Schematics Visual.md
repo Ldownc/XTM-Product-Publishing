@@ -50,34 +50,41 @@ Every vertical structural elevation in **`XTM-01G-DWG-01`** sums cleanly from th
 ### 2.3 Visual Structural Force-Loop & Mechanical Load-Path Diagram
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    wrappingWidth: 360
+---
 flowchart TB
-    subgraph TOP["UPPER HYDRAULIC CROWN (Q345B, Z = 1,800 to 3,450 mm)"]
-        PF["120 L Overhead Pre-Fill Tank + DN80 Valve"]
-        MC["Ø320 mm Main Cylinder (2,000 kN @ 24.87 MPa)"]
-        FC["Twin Fast Cylinders: 2 x Ø100 / Ø70 mm (200 kN Return)"]
-        PF -->|"724 L/min Gravity Fill"| MC
+    subgraph TOP["UPPER HYDRAULIC CROWN (Q345B)"]
+        PF["120 L Pre-Fill<br/>DN80 Valve"]
+        MC["Ø320 Main Cyl<br/>2,000 kN<br/>24.87 MPa"]
+        FC["2x Ø100/Ø70<br/>Fast Cyls<br/>200 kN Return"]
+        PF -->|"724 L/min"| MC
     end
 
-    subgraph BAY["COMPACTION BAY & 4-COLUMN GUIDANCE (Z = 890 to 1,800 mm)"]
-        RP["Upper Moving Ram Platen (ZCuSn10Pb1 Bushings)"]
-        C4["4 x Ø95 mm Hard-Chrome 45# Columns (500 kN/col, SF 5.03x)"]
-        DIE["Multi-Platen Die Set (Max Fill 150 mm, Eccentricity R ≤ 30 mm)"]
-        MC -->|"2,000 kN Compaction Thrust"| RP
-        FC <-->|"120-150 mm/s Traverse"| RP
-        RP -->|"Closed-Loop ±0.015 mm"| DIE
+    subgraph BAY["COMPACTION BAY & 4 COLUMNS"]
+        RP["Upper Ram Platen<br/>Bronze Bushings"]
+        C4["4x Ø95 Columns<br/>HRC 55-58<br/>SF 5.03x"]
+        DIE["Die Set<br/>Fill ≤150 mm<br/>Ecc. R ≤30 mm"]
+        MC -->|"2,000 kN"| RP
+        FC <-->|"120-150 mm/s"| RP
+        RP -->|"±0.015 mm"| DIE
     end
 
-    subgraph BASE["LOWER PEDESTAL & EJECTION BASE (Q345B, Z = 0 to 890 mm)"]
-        BL["650 x 650 x 110 mm Precision Ground 45# Bolster"]
-        EJ["Ø160 mm Bottom Ejection Cylinder (500 kN, 160 mm Stroke)"]
-        PD["Q345B Pedestal + 6 x M24 Anchors on ≥250 mm C30 Slab"]
-        DIE -->|"2,000 kN Compression"| BL
-        EJ -->|"500 kN Floating-Die / Demold"| DIE
+    subgraph BASE["LOWER PEDESTAL & EJECTION"]
+        BL["650x650 Bolster<br/>45# Ground"]
+        EJ["Ø160 Eject Cyl<br/>500 kN / 160 mm"]
+        PD["Q345B Pedestal<br/>6x M24 Anchors<br/>C30 ≥250 mm"]
+        DIE -->|"2,000 kN"| BL
+        EJ -->|"500 kN"| DIE
         BL --> PD
     end
 
-    PD ==>|"Closed Tension Reaction Loop (4 x M85x3 Locknuts)"| C4
-    C4 ==>|"Zero External Frame Spread"| TOP
+    PD ==>|"4x M85x3"| C4
+    C4 ==>|"Closed Loop"| TOP
 ```
 
 ---
@@ -112,66 +119,80 @@ flowchart TB
 ### 4.2 Interactive Vector Schematic — Servo-Hydraulic Circuit (`ISO 1219` Functional Flow)
 
 ```mermaid
-flowchart LR
-    TANK["350 L Main Tank<br/>ISO VG 46 (30-45 °C)<br/>PT100 + Low-Level Float"]
-    STR["125 µm Suction Strainer<br/>DN65 (0.67 m/s)"]
-    PUMP["22 kW PMSM Servo +<br/>63 cc/rev Internal Gear Pump<br/>0-2,000 RPM | ≤72 dB(A)"]
-    HPF["10 µm HP Filter<br/>β10≥200, 31.5 MPa<br/>ΔP Switch (ALM-035)"]
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    wrappingWidth: 360
+---
+flowchart TB
+    TANK["350 L Main Tank<br/>ISO VG 46<br/>30-45 °C"]
+    STR["125 µm Strainer<br/>DN65 (0.67 m/s)"]
+    PUMP["22 kW PMSM +<br/>63 cc Gear Pump<br/>≤72 dB(A)"]
+    HPF["10 µm HP Filter<br/>31.5 MPa<br/>ALM-035 ΔP"]
 
-    MAN["ISO 7368 Forged Manifold<br/>26.0 MPa Sealed Relief<br/>NG16/25 Logic + Prop. Valves<br/>0.2-0.5 s Decompression"]
+    MAN["ISO 7368 Block<br/>26 MPa Relief<br/>Prop. Valves<br/>0.2-0.5 s Bleed"]
 
-    FAST["2 x Ø100/Ø70 Fast Cyls<br/>120-150 mm/s Approach<br/>200 kN Fast Return"]
-    MAIN["Ø320/Ø220 Main Cylinder<br/>2,000 kN @ 24.87 MPa<br/>350 mm Linear Scale"]
-    EJECT["Ø160/Ø110 Ejection Cyl<br/>500 kN Floating-Die<br/>200 mm Linear Scale"]
-    PRE["120 L Overhead Tank +<br/>DN80 Pre-Fill Valve<br/>724 L/min (2.40 m/s)"]
+    PRE["120 L Crown Tank<br/>DN80 Pre-Fill<br/>724 L/min"]
+    FAST["2x Ø100/Ø70<br/>Fast Cyls<br/>120-150 mm/s"]
+    MAIN["Ø320 Main Cyl<br/>2,000 kN<br/>350 mm Scale"]
+    EJECT["Ø160 Eject Cyl<br/>500 kN<br/>200 mm Scale"]
 
-    COOL["Oil Cooler (≥10 kW) +<br/>25 µm Return Filter<br/>DN40 (1.85 m/s)"]
+    COOL["Oil Cooler ≥10kW<br/>25 µm Return<br/>DN40 (1.85 m/s)"]
 
-    TANK -->|"DN65 Suction"| STR
+    TANK -->|"DN65"| STR
     STR --> PUMP
-    PUMP -->|"DN25 HP (4.28 m/s)"| HPF
+    PUMP -->|"DN25 HP"| HPF
     HPF --> MAN
 
-    MAN -->|"Fast Traverse"| FAST
-    MAN -->|"24.87 MPa Press"| MAIN
-    MAN -->|"500 kN Counter/Eject"| EJECT
-    PRE -->|"DN80 Gravity Fill"| MAIN
-    PRE -.->|"Overflow Return"| COOL
+    MAN -->|"Fast"| FAST
+    MAN -->|"24.87 MPa"| MAIN
+    MAN -->|"500 kN"| EJECT
+    PRE -->|"DN80 Fill"| MAIN
+    PRE -.->|"Overflow"| COOL
 
-    MAN -->|"DN40 Return"| COOL
-    COOL -->|"Filtered Cooled Oil"| TANK
+    MAN -->|"DN40 Ret."| COOL
+    COOL -->|"Cooled Oil"| TANK
 ```
 
 ### 4.3 Interactive Vector Schematic — Closed-Loop Electro-Hydraulic Control & `PL e` Safety Loop
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    wrappingWidth: 360
+---
 flowchart TB
-    PWR["Main Supply: 380V / 3P / 50Hz (220-480V Opt.)<br/>63-80A Type-D MCCB + LOTO Isolator + ≤4 Ω PE"]
+    PWR["380V / 3P / 50Hz<br/>63-80A MCCB<br/>LOTO + ≤4 Ω PE"]
 
-    subgraph SAFE["HARDWIRED SAFETY LAYER (ISO 13849 PL e / Cat. 4)"]
-        SI["Safety Inputs:<br/>Type 4 Light Curtain (30 mm)<br/>2x Dual-Ch E-STOP (NC)<br/>Dual-Hand Start (≤0.5 s)<br/>Rear Guard Door Interlocks"]
-        K1["Safety Relay K1<br/>Dual-Channel Cat. 4<br/>≤15 ms Hazard Arrest"]
+    subgraph SAFE["SAFETY LAYER (PL e / Cat. 4)"]
+        SI["Type 4 Curtain<br/>2x E-STOP (NC)<br/>Dual-Hand ≤0.5s<br/>Rear Door Sw."]
+        K1["Safety Relay K1<br/>Dual-Ch Cat. 4<br/>≤15 ms Stop"]
         SI --> K1
     end
 
-    subgraph CTRL["CLOSED-LOOP AUTOMATION & DRIVE LAYER (IP54 CABINET)"]
-        DRV["22 kW PMSM Servo Drive<br/>P/Q PID | 537-650 V DC Bus<br/>3 kW Braking Resistor"]
-        PLC["Industrial PLC (≤1 ms Scan)<br/>32 DI / 24 DO | 16-bit AI/AO<br/>7-Phase Compaction & SPC Logic"]
-        HMI["10-Inch Color Touchscreen HMI<br/>100 Recipes | Live F-P Curve<br/>USB CSV Export | 3-Color Beacon"]
-        PLC <-->|"Speed / Torque Ref"| DRV
-        PLC <-->|"Recipe & Telemetry"| HMI
+    subgraph CTRL["IP54 CONTROL & SERVO CABINET"]
+        DRV["22 kW Servo Drv<br/>P/Q PID Loop<br/>537-650 V DC<br/>3 kW Brake Res."]
+        PLC["Industrial PLC<br/>≤1 ms Scan<br/>32 DI / 24 DO<br/>7-Phase + SPC"]
+        HMI["10-Inch HMI<br/>100 Recipes<br/>F-P Curve + CSV<br/>3-Color Beacon"]
+        PLC <-->|"P/Q Cmd"| DRV
+        PLC <-->|"Telemetry"| HMI
     end
 
-    subgraph FIELD["FIELD SENSORS & LINE EXPANSION BUS"]
-        SENS["Field Feedback:<br/>350 mm & 200 mm Linear Scales (±0.015 mm)<br/>0-40 MPa Pressure Transmitter (±0.25% FS)<br/>PT100 Oil Temp + Filter ΔP Switches"]
-        BUS["Automation I/O Bus (Modbus-TCP / EtherCAT):<br/>Powder Feeder Shoe | Check-Weigher Auto-Fill<br/>6-Axis Robot Pick-Place | LEV/HEPA | MES"]
+    subgraph FIELD["SENSORS & LINE EXPANSION BUS"]
+        SENS["350/200 Scales<br/>0-40 MPa Sensor<br/>PT100 + ΔP Sw."]
+        BUS["Modbus/EtherCAT<br/>Feeder + Weigh<br/>6-Axis Robot<br/>LEV/HEPA + MES"]
     end
 
-    PWR -->|"3-Phase Power"| DRV
-    K1 ==>|"Hardwired STO Cut"| DRV
-    K1 -->|"ALM-001 / ALM-002 Status"| PLC
-    SENS -->|"4-20 mA / SSI Feedback"| PLC
-    PLC <-->|"8-Signal Handshake"| BUS
+    PWR -->|"3P Power"| DRV
+    K1 ==>|"STO Cut"| DRV
+    K1 -->|"ALM-001/002"| PLC
+    SENS -->|"4-20 mA"| PLC
+    PLC <-->|"8-Sig I/O"| BUS
 ```
 
 ---
